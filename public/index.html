@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Ledger — Hotel Reservations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">§</span>
+    <span class="brand-name">The Ledger</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="rooms">Rooms</button>
+    <button class="tab" data-view="reservations" data-auth-only>My Stays</button>
+    <button class="tab" data-view="admin" data-role="admin,staff">Desk</button>
+  </nav>
+  <div class="session" id="sessionArea">
+    <button class="btn ghost" id="loginBtn">Log in</button>
+    <button class="btn solid" id="registerBtn">Register</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ROOMS VIEW -->
+  <section class="view active" id="view-rooms">
+    <div class="view-head">
+      <h1>Available Rooms</h1>
+      <p class="sub">Browse the house. Every stay is logged in the ledger below.</p>
+    </div>
+    <div class="grid" id="roomsGrid"></div>
+  </section>
+
+  <!-- RESERVATIONS VIEW -->
+  <section class="view" id="view-reservations">
+    <div class="view-head">
+      <h1>My Stays</h1>
+      <p class="sub">Your bookings, past and upcoming.</p>
+    </div>
+    <div class="ledger" id="reservationsList"></div>
+  </section>
+
+  <!-- ADMIN VIEW -->
+  <section class="view" id="view-admin">
+    <div class="view-head">
+      <h1>Front Desk</h1>
+      <p class="sub">Manage rooms and every reservation on the books.</p>
+    </div>
+
+    <div class="admin-grid">
+      <div class="panel">
+        <h2>Add a Room</h2>
+        <form id="roomForm" class="stacked-form">
+          <label>Room number <input name="room_number" required maxlength="10" /></label>
+          <label>Type
+            <select name="room_type" required>
+              <option value="single">Single</option>
+              <option value="double">Double</option>
+              <option value="suite">Suite</option>
+              <option value="deluxe">Deluxe</option>
+            </select>
+          </label>
+          <label>Price / night <input name="price_per_night" type="number" min="0" step="0.01" required /></label>
+          <label>Capacity <input name="capacity" type="number" min="1" required /></label>
+          <label>Description <input name="description" maxlength="200" /></label>
+          <button class="btn solid" type="submit">Add room</button>
+        </form>
+      </div>
+
+      <div class="panel wide">
+        <h2>All Reservations</h2>
+        <div class="ledger" id="allReservationsList"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Room Inventory</h2>
+      <div class="grid" id="adminRoomsGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL: Auth -->
+<div class="modal-backdrop" id="authModalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="closeAuthModal">&times;</button>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-form="login">Log in</button>
+      <button class="modal-tab" data-form="register">Register</button>
+    </div>
+
+    <form id="loginForm" class="stacked-form auth-form active">
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Password <input type="password" name="password" required /></label>
+      <p class="form-error" id="loginError"></p>
+      <button class="btn solid full" type="submit">Log in</button>
+    </form>
+
+    <form id="registerForm" class="stacked-form auth-form">
+      <label>Username <input name="username" required minlength="3" maxlength="30" /></label>
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Password <input type="password" name="password" required minlength="8" />
+        <span class="hint">Min 8 characters, with upper, lower, and a number.</span>
+      </label>
+      <p class="form-error" id="registerError"></p>
+      <button class="btn solid full" type="submit">Create account</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: Book room -->
+<div class="modal-backdrop" id="bookModalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="closeBookModal">&times;</button>
+    <h2 id="bookModalTitle">Book Room</h2>
+    <form id="bookForm" class="stacked-form">
+      <input type="hidden" name="room_id" />
+      <label>Check in <input type="date" name="check_in" required /></label>
+      <label>Check out <input type="date" name="check_out" required /></label>
+      <label>Guests <input type="number" name="guests" min="1" value="1" required /></label>
+      <label>Notes <input name="notes" maxlength="200" placeholder="Optional" /></label>
+      <p class="form-error" id="bookError"></p>
+      <button class="btn solid full" type="submit">Confirm reservation</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
